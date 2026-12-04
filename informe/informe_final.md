@@ -188,25 +188,7 @@ Para evaluar los métodos más allá de una sola muestra, repetimos el muestreo 
 
 ![Figura 6. Distribución muestral de la diferencia estimada en 2,000 muestras. Verde: valor poblacional. Naranja: nuestra muestra.](../figuras/06_distribucion_muestral.png){width=52%}
 
-# VIII. INTERPRETACIÓN ESTADÍSTICA Y CONTEXTUAL
-
-**Interpretación estadística.** Con una muestra aleatoria de 583 alumnos por sexo, la proporción de retiro estimada es de 9.3% en mujeres y 7.5% en hombres. La diferencia de 1.7 puntos porcentuales no es estadísticamente significativa ($Z$ = 1.06, $p$ = .29), y el IC al 95% para $p_F - p_M$, de −1.5 a 4.9 puntos, incluye al cero. El resultado se mantiene con la prueba exacta de Fisher y al controlar por especialidad. No hay evidencia de que el sexo esté asociado con el retiro del ciclo.
-
-"No rechazar $H_0$" no prueba que las proporciones sean iguales. Lo que sí podemos afirmar, gracias al análisis de potencia, es que una diferencia de 5 puntos o más es poco probable: si existiera, la habríamos detectado con probabilidad de 0.80, y el intervalo descarta diferencias mayores de unos 4.9 puntos a favor de las mujeres o 1.5 a favor de los hombres. La validación con el censo confirma esta lectura, porque la diferencia real es de solo −0.6 puntos.
-
-**Interpretación contextual.** En el ciclo 2026-I, alrededor de 8 de cada 100 alumnos de pregrado se retiraron, y esa tasa es prácticamente la misma para mujeres y hombres. Para la universidad, esto sugiere que las acciones contra el retiro no necesitan enfocarse por sexo. Los datos exploratorios señalan factores más prometedores: la especialidad (el retiro en Pesquería es casi cinco veces el de Gestión Empresarial) y la edad (en la población se retira el 10–11% de los alumnos de hasta 21 años, frente al 4.7% de los mayores de 25).
-
-# IX. LIMITACIONES
-
-1. **Muestreo sobre un censo.** El muestreo es un ejercicio didáctico: en la práctica tenemos a toda la población y podríamos describirla sin inferencia. Lo usamos para aplicar y validar los métodos del curso.
-2. **Un solo semestre.** El resultado vale para 2026-I. La inferencia no se extiende automáticamente a otros semestres, que podrían tener contextos distintos.
-3. **Variables limitadas.** El portal solo ofrece especialidad, sexo, edad y estado. No hay información sobre rendimiento previo, situación económica, trabajo o motivos del retiro, que probablemente expliquen más que el sexo. Los retirados no tienen registrado su nivel de estudios.
-4. **Edad truncada.** La edad viene en años enteros y agrupada en "35 a más", lo que limita el análisis de esa variable.
-5. **Potencia baja para efectos pequeños.** El diseño solo detecta diferencias de unos 5 puntos. Una diferencia pequeña pero real pasaría desapercibida.
-6. **Asociación, no causalidad.** Aunque hubiéramos encontrado una diferencia, un estudio observacional no permite decir que el sexo cause el retiro.
-7. **Supuesto de homogeneidad.** El modelo Bernoulli supone la misma $p$ para todos los alumnos de un sexo, pero el retiro cambia mucho por especialidad y edad. La prueba CMH atiende parcialmente este punto. Una extensión natural es una regresión logística con sexo, edad y especialidad, y analizar varios semestres.
-
-# X. CÓDIGO REPRODUCIBLE
+# VIII. CÓDIGO REPRODUCIBLE
 
 Todo el análisis se hizo en R (R Core Team, 2026), con los paquetes `ggplot2` (Wickham, 2016), `pwr` (Champely, 2020), `jsonlite` y `writexl`. El script `analisis_retiro_sexo.R` descarga los datos del portal si hay conexión. Si no la hay, usa la copia guardada en `data/conteos_2026I.csv`. Luego reconstruye la base, calcula el tamaño de muestra, toma la muestra con `set.seed(2026)`, genera las seis figuras y guarda todas las cifras de este informe en `resultados/resumen.csv`. Para reproducirlo, basta con abrir la carpeta del repositorio en RStudio y ejecutar `source("analisis_retiro_sexo.R")`. El núcleo de la inferencia es el siguiente (el script completo está en el repositorio):
 
@@ -226,7 +208,35 @@ mantelhaen.test(table(muestra$sexo, factor(muestra$retiro, 1:0),
                       muestra$especialidad), correct = FALSE)
 ```
 
-# XI. REFERENCIAS BIBLIOGRÁFICAS {.referencias}
+# IX. INTERPRETACIÓN DE RESULTADOS
+
+## 9.1  Desde el punto de vista estadístico
+
+Al analizar nuestra muestra aleatoria de 583 estudiantes por cada sexo, observamos que la tasa de retiro fue del 9.3% en las mujeres frente al 7.5% en los hombres. Aunque a primera vista parece haber una ligera brecha de 1.7 puntos porcentuales, esta diferencia no resulta estadísticamente significativa (*Z* = 1.06, *p* = .29). Esto se confirma al observar el intervalo de confianza al 95% para la diferencia real ($p_F - p_M$), que va desde −1.5 hasta 4.9 puntos porcentuales; como el cero cae cómodamente dentro de este rango, la variación observada puede atribuirse al azar del muestreo. Tanto la prueba exacta de Fisher como el análisis estratificado por especialidad (Cochran-Mantel-Haenszel) respaldan exactamente lo mismo: no tenemos evidencia para afirmar que el sexo esté asociado con la decisión de retirarse.
+
+Ahora bien, en estadística sabemos que no rechazar la hipótesis nula no equivale a demostrar que ambos grupos sean idénticos. Sin embargo, gracias al análisis de potencia previo, sí podemos descartar que exista una brecha grande. Si la diferencia real hubiera sido de 5 puntos porcentuales o más, nuestro diseño habría tenido un 80% de probabilidad de detectarla. De hecho, el intervalo de confianza nos indica que, de existir alguna diferencia real, difícilmente superaría los 4.9 puntos a favor de las mujeres o los 1.5 puntos a favor de los hombres. Al contrastar esto con los datos censales de toda la universidad, nuestra lectura es coherente con la realidad: en la población de la UNALM, la diferencia es de apenas −0.6 puntos porcentuales, prácticamente nula.
+
+## 9.2  En el contexto universitario
+
+Si llevamos estos números a la realidad cotidiana del campus en el semestre 2026-I, vemos que aproximadamente 8 de cada 100 estudiantes de pregrado terminan retirándose del ciclo, y este fenómeno afecta casi por igual a hombres y mujeres. Para la gestión académica de la universidad, este hallazgo es muy útil: sugiere que diseñar programas de retención o tutorías segmentados por sexo no tendría mayor impacto. En cambio, nuestro análisis exploratorio apunta hacia dónde sí conviene mirar: la carrera y la edad. El retiro varía drásticamente entre especialidades (en Pesquería se retira casi cinco veces más gente que en Ingeniería en Gestión Empresarial) y afecta mucho más a los estudiantes más jóvenes (cerca del 10–11% en los de 21 años o menos, frente al 4.7% en los mayores de 25).
+
+# X. DISCUSIÓN Y LIMITACIONES DEL ESTUDIO
+
+Todo análisis empírico tiene fronteras metodológicas que conviene tener presentes al momento de interpretar sus alcances:
+
+- **El uso del muestreo sobre un censo.** En la práctica, el portal de la universidad nos brinda el registro completo de los 6,590 estudiantes, por lo que no era estrictamente necesario hacer inferencia. Sin embargo, tomar una muestra aleatoria simple dentro de cada sexo nos permitió poner a prueba los métodos del curso en un escenario controlado y verificar qué tan bien funcionan cuando conocemos el parámetro real.
+- **Una fotografía de un solo semestre.** Nuestros resultados reflejan lo ocurrido específicamente en el ciclo 2026-I. Extrapolar estas conclusiones a otros periodos académicos requiere cautela, ya que factores externos o cambios administrativos podrían alterar las tasas de retiro en futuros semestres.
+- **Falta de variables socioeconómicas y académicas.** Al trabajar con registros administrativos públicos, solo contamos con datos demográficos básicos. No sabemos qué hay detrás de cada retiro: problemas económicos, carga laboral, rendimiento en evaluaciones parciales o motivos personales. Además, el sistema no registra el ciclo de estudios de quienes se retiran, lo que nos impidió evaluar si el problema se concentra en los primeros años.
+- **Sensibilidad frente a diferencias muy pequeñas.** Calculamos el tamaño de muestra pensando en detectar brechas relevantes para la gestión (de al menos 5 puntos porcentuales). Esto significa que nuestro diseño no tiene suficiente potencia para capturar diferencias diminutas, como la de 0.6 puntos que existe en el censo, las cuales requerirían muestras gigantescas que superan el tamaño de toda la universidad.
+- **Alcance descriptivo y homogeneidad.** Al ser un estudio observacional, solo evaluamos asociaciones, nunca relaciones de causa y efecto. Por otro lado, asumir una misma probabilidad de retiro para todos los hombres o todas las mujeres simplifica la realidad, ya que vimos que el comportamiento cambia mucho según la especialidad. Si bien la prueba de Cochran-Mantel-Haenszel ayudó a controlar este efecto, un siguiente paso natural sería ajustar un modelo de regresión logística que integre sexo, edad y carrera simultáneamente.
+
+# XI. CONCLUSIONES
+
+1. **El sexo no resultó ser un factor asociado al retiro.** Durante el semestre 2026-I no se encontró una diferencia significativa entre la proporción de mujeres y de hombres que se retiran del ciclo en la UNALM (9.3% frente a 7.5% en la muestra, *p* = .29). La leve diferencia observada es compatible con la variabilidad propia del muestreo.
+2. **Validación de la inferencia.** La comparación posterior con los datos censales confirmó que las herramientas estadísticas empleadas (estimación por máxima verosimilitud, intervalos de confianza y pruebas de hipótesis) son coherentes con la realidad poblacional: el intervalo de confianza contuvo la diferencia efectiva, que es de apenas −0.6 puntos porcentuales.
+3. **Foco para futuras intervenciones.** Dado que no encontramos diferencias en el retiro según el sexo, los esfuerzos de acompañamiento estudiantil y prevención de la deserción en la universidad deberían priorizar las especialidades con mayores tasas de retiro y a los estudiantes más jóvenes, donde realmente se concentran las diferencias.
+
+# XII. REFERENCIAS BIBLIOGRÁFICAS {.referencias}
 
 ::: {.refs}
 Agresti, A. (2013). *Categorical data analysis* (3.ª ed.). Wiley.
