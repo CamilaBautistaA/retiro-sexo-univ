@@ -1,0 +1,24 @@
+"indicador","valor"
+"N mujeres",3234
+"N hombres",3356
+"p mujeres (población)",0.0792
+"p hombres (población)",0.0852
+"diferencia real",-0.0061
+"n por grupo (muestra)",583
+"x mujeres",54
+"x hombres",44
+"p mujeres (EMV)",0.0926
+"p hombres (EMV)",0.0755
+"diferencia estimada",0.0172
+"IC95 inferior",-0.0147
+"IC95 superior",0.049
+"IC95 CPF inferior",-0.0117
+"IC95 CPF superior",0.046
+"Z",1.0555
+"p-valor",0.2912
+"p-valor Fisher",0.3422
+"potencia (8% vs 13%)",0.8006
+"potencia (diferencia real)",0.0664
+"n necesario (diferencia real)",32218
+"cobertura empírica IC",0.9625
+"tasa de rechazo simulada",0.0605

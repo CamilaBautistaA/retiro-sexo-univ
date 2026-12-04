@@ -1,0 +1,38 @@
+/* Formato UNALM (Times, títulos numerados) con tablas, figuras, citas y referencias en APA 7 */
+@page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm;
+  @bottom-center { content: counter(page); font: 11pt "Times New Roman", "Liberation Serif", serif; } }
+@page :first { @bottom-center { content: none; } }
+html { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.5; color:#000; }
+body { margin:0; }
+p { margin: 0 0 .6em 0; text-align: justify; hyphens: auto; }
+h1 { font-size: 12pt; font-weight: bold; text-align: center; margin: 1.2em 0 .6em; break-after: avoid; }
+h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: .9em 0 .4em; break-after: avoid; }
+figure { margin: .6em 0 .6em; break-inside: avoid; display:flex; flex-direction: column-reverse; align-items: flex-start; }
+figure img { max-width:100%; align-self:center; }
+p.cap, caption { text-align: left; font-size: 12pt; line-height:1.4; padding: 0 0 .3em; margin:0; }
+caption { caption-side: top; }
+table { border-collapse: collapse; margin: .6em 0 .1em; font-size: 10.5pt; break-inside: avoid; line-height:1.25; }
+th { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 3px 10px; }
+td { padding: 2px 10px; }
+tbody tr:last-child td { border-bottom: 1px solid #000; }
+p.nota { font-size: 10pt; margin: .15em 0 .8em; line-height:1.3; text-align:left; }
+pre { background:#f6f6f6; border:1px solid #ddd; padding:6px 10px; font-size: 8.6pt; line-height:1.3; white-space: pre-wrap; break-inside: avoid; margin:.4em 0; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 88%; }
+math { font-size: 100%; }
+math[display="block"] { margin: .4em 0; }
+ul, ol { padding-left: 1.5em; margin: .2em 0 .6em; }
+li { margin-bottom: .15em; }
+li p { margin:0; }
+.refs p { padding-left: 1.27cm; text-indent: -1.27cm; margin-bottom: .4em; text-align:left; overflow-wrap: anywhere; }
+/* Portada (formato UNALM adaptado) */
+section.portada { height: 24.5cm; box-sizing: border-box; display:flex; flex-direction:column; align-items:center; text-align:center;
+  font-family: "Times New Roman", "Liberation Serif", serif; font-weight:bold; break-after: page; padding-top: .6cm; hyphens: none; line-height:1.4; }
+section.portada p { text-align:center; margin:0; }
+section.portada .u { font-size: 16pt; }
+section.portada .f { font-size: 13pt; margin-top: .5em; }
+section.portada .logo { width: 3.6cm; margin: 1.5cm 0 1.5cm; }
+section.portada .tipo { font-size: 12.5pt; margin-bottom: 1.1em; }
+section.portada .titulo { font-size: 12.5pt; line-height: 1.45; max-width: 14cm; margin-bottom: 2.2em; }
+section.portada .rot { font-size: 12pt; margin-bottom: .6em; }
+section.portada .nom { font-size: 12pt; line-height:1.6; margin-bottom: 1.8em; }
+section.portada .pie { font-size: 12pt; line-height:1.6; margin-top:auto; }

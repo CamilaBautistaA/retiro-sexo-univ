@@ -1,0 +1,14 @@
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+# Office temporales
+~$*
+# Intermedios del informe
+informe/informe.html
